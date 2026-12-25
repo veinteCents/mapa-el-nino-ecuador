@@ -15,7 +15,9 @@ const pide = async u => {
 const viejo = await readFile(DATOS, 'utf8'), actual = +viejo.match(/"?n"?: ?(\d+)/)[1], corte = viejo.match(/CORTE = ["'](.+?)["']/)[1], antes = +viejo.match(/"per":(\d+)/)?.[1] || 0;
 try {
   const html = await (await pide(LISTA)).text();
-  const todos = [...html.matchAll(/https:\/\/www\.gestionderiesgos\.gob\.ec\/wp-content\/uploads\/[\d/]+\/SitRep_No_(\d+)_Lluvias[\w-]*\.pdf/gi)].map(m => ({ n: +m[1], url: m[0] }));
+  // Se busca por el texto del enlace ("SITREP Nacional No. 165"): el nombre del archivo no siempre se escribe igual
+  const todos = [...html.matchAll(/<a\b[^>]*href=["'](https:\/\/www\.gestionderiesgos\.gob\.ec\/wp-content\/uploads\/[^"']+\.pdf)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+    .map(([, url, t]) => ({ url, n: +t.replace(/<[^>]+>|&nbsp;/g, ' ').match(/SITREP\s+Nacional\s+No\W*(\d+)/i)?.[1] })).filter(x => x.n && !/infograf/i.test(x.url));
   if (!todos.length) throw Error('La página oficial no muestra informes');
   const nuevos = [...new Map(todos.filter(x => x.n > actual - (process.env.REPETIR === 'true' ? 1 : 0)).map(x => [x.n, x])).values()].sort((a, b) => b.n - a.n).slice(0, 3);
   let listo = !nuevos.length, error;
@@ -32,7 +34,7 @@ try {
     } catch (e) { error = e; console.log(`::warning::Informe ${x.n}: ${e.message}`); }
   }
   if (!listo) throw error;
-  if (!nuevos.length) console.log(`Sin informe nuevo. Sigue el ${actual}.`);
+  if (!nuevos.length) console.log(`Sin informe nuevo entre ${todos.length}; el mayor es el ${Math.max(...todos.map(x => x.n))}. Sigue el ${actual}.`);
   await writeFile(REVISADO, `window.REVISADO = ${JSON.stringify(new Date().toISOString())};\n`);
 } catch (e) {
   console.log(`::error::No se pudo actualizar; se quedan los datos anteriores. ${e.message}`);
