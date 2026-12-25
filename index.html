@@ -18,7 +18,6 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .hero header{grid-column:1/-1;padding:26px max(5vw,16px) 4px;display:grid;gap:10px}
 .hero header p{max-width:64ch}
 .dato{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.dato p{font-size:16px;line-height:1.35}.dato #hora{max-width:44ch}#fecha{display:block;font-size:24px;font-stretch:85%;line-height:1.2}
-.dato a{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 18px;border-radius:8px;background:#fff;color:#10242d;text-decoration:none;font-weight:650;line-height:1.2}.dato a strong{font-size:30px;color:#c21a14;font-stretch:80%}
 #visor iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
 #mapa{position:relative;min-height:540px;overflow:hidden}
 #lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
@@ -80,7 +79,7 @@ dialog::backdrop{background:#04161ecc}
 <section class="hero">
 <header><h1>Dónde golpea más El Niño en Ecuador</h1>
 <p>Cada punto es una provincia. Arrastra el mapa hacia los lados para girarlo.</p>
-<div class="dato"><p>Último informe oficial<strong id="fecha"></strong></p><p id="hora">La información se revisa cada hora: si sale un informe oficial nuevo, cambian las cifras y los colores.</p><a href="tel:911"><strong>911</strong>Emergencias (ECU 911)</a></div></header>
+<div class="dato"><p>Último informe oficial<strong id="fecha"></strong></p><p id="hora">La información se revisa cada hora.</p></div></header>
 <div id="mapa"><canvas id="lienzo" role="img" aria-label="Mapa 3D de Ecuador con un punto de color en cada provincia. Las mismas cifras están en la lista de más abajo."></canvas>
 <p id="pista"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 12v15"/><circle cx="10" cy="8" r="7"/></svg>Presiona un pin para ver los detalles de esa provincia</p><div id="nombres"></div><p id="espera">Cargando el mapa en 3D…</p>
 <div class="ctl"><button id="izq" aria-label="Girar a la izquierda">↺</button><button id="der" aria-label="Girar a la derecha">↻</button><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button></div></div>
