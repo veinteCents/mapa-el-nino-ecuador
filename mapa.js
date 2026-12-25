@@ -233,7 +233,7 @@ try {
 
   // Un dedo: gira el mapa; si está acercado, lo mueve. Dos dedos: acercan y mueven.
   // En el celular el giro tiene tope, para que ninguna provincia se salga de la pantalla
-  const gira = g => { giro = C0 === VISTA.alta ? Math.max(-.42, Math.min(.3, g)) : g; pide(); };
+  const gira = g => { giro = C0 === VISTA.alta ? Math.max(-.34, Math.min(.3, g)) : g; pide(); };
   let ag = null, dos = null;
   caja.addEventListener('pointerdown', e => { if (dos || !e.isPrimary || e.target.closest('.ctl')) return; const [x, y] = aqui(e); ag = { x, y, g: giro, m: false, p: zoom > 1 ? suelo(x, y) : null }; });
   caja.addEventListener('pointermove', e => {
