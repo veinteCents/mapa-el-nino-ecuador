@@ -1,7 +1,7 @@
 name: Actualizar mapa
 on:
   schedule:
-    - cron: '7 * * * *' # cada hora, al minuto 7
+    - cron: '23,53 * * * *' # dos intentos por hora: GitHub a veces se salta alguno
   workflow_dispatch:
     inputs:
       repetir: { description: 'Volver a leer el informe actual', type: boolean, default: false }
