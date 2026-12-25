@@ -19,10 +19,11 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .hero header p{max-width:64ch}
 .dato{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.dato p{font-size:16px;line-height:1.35}.dato #hora{max-width:44ch}#fecha{display:block;font-size:24px;font-stretch:85%;line-height:1.2}
 #visor iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
-#mapa{position:relative;min-height:540px;overflow:hidden}
-#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+#mapa{position:relative;min-height:540px;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#mapa,#mapa *{touch-action:var(--toque,pan-y)}
+#guias{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#guias line{stroke:#fff;stroke-width:1.5}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
 #lienzo:active{cursor:grabbing}
-#nombres button{position:absolute;left:0;top:0;border:0;background:#062c3bd9;color:#fff;font-size:14px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:4px;white-space:nowrap;will-change:transform}
+#nombres button{position:absolute;left:0;top:0;border:0;background:#062c3bd9;color:#fff;font-size:14px;font-weight:600;line-height:1.2;padding:5px 8px;border-left:5px solid var(--c);border-radius:4px;white-space:nowrap;will-change:transform}
 #nombres button[aria-pressed=true]{background:#fff;color:#10242d}
 #pista{position:absolute;z-index:1;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;gap:10px;align-items:center;padding:8px 16px 8px 12px;border-radius:8px;background:#ffe14d;color:#10242d;font-weight:650;font-size:16px;line-height:1.25;pointer-events:none}#pista svg{width:18px;height:26px;flex:none}#pista path{stroke:#10242d;stroke-width:2.5}#pista circle{fill:var(--rojo)}
 #espera{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}
@@ -73,15 +74,15 @@ dialog::backdrop{background:#04161ecc}
 .origen{border-bottom:1px solid var(--line)}.origen .dos{margin-top:18px}.boton{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:8px 18px;border-radius:8px;background:var(--sea);color:#fff;font-weight:650;text-decoration:none}
 .fuentes{font-size:15px}.fuentes ul{padding-left:20px;margin-top:12px}.fuentes li{margin-bottom:8px;max-width:90ch}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}#mapa{min-height:min(620px,72vh)}aside{padding:4px max(5vw,16px) 28px}.dias{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){#mapa{min-height:440px}.dos,#lista{grid-template-columns:minmax(0,1fr)}#lista{grid-auto-flow:row;grid-template-rows:none}#lista button{grid-template-columns:120px 1fr 70px}.tres{grid-template-columns:minmax(0,1fr)}#nombres button{font-size:13px;padding:3px 6px}.hero header p{font-size:16px}}
+@media(max-width:640px){#mapa{min-height:620px}.dos,#lista{grid-template-columns:minmax(0,1fr)}#lista{grid-auto-flow:row;grid-template-rows:none}#lista button{grid-template-columns:120px 1fr 70px}.tres{grid-template-columns:minmax(0,1fr)}#nombres button{font-size:12.5px;font-stretch:88%;padding:6px 5px 6px 4px;border-left-width:4px}.hero header p{font-size:16px}}
 </style></head><body>
 <main>
 <section class="hero">
 <header><h1>Dónde golpea más El Niño en Ecuador</h1>
-<p>Cada punto es una provincia. Arrastra el mapa hacia los lados para girarlo.</p>
+<p>Cada punto es una provincia. Arrastra el mapa para girarlo y acércalo con dos dedos.</p>
 <div class="dato"><p>Último informe oficial<strong id="fecha"></strong></p><p id="hora">La información se revisa cada hora.</p></div></header>
 <div id="mapa"><canvas id="lienzo" role="img" aria-label="Mapa 3D de Ecuador con un punto de color en cada provincia. Las mismas cifras están en la lista de más abajo."></canvas>
-<p id="pista"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 12v15"/><circle cx="10" cy="8" r="7"/></svg>Presiona un pin para ver los detalles de esa provincia</p><div id="nombres"></div><p id="espera">Cargando el mapa en 3D…</p>
+<p id="pista"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 12v15"/><circle cx="10" cy="8" r="7"/></svg>Presiona un pin o su nombre para ver los detalles</p><svg id="guias" aria-hidden="true"></svg><div id="nombres"></div><p id="espera">Cargando el mapa en 3D…</p>
 <div class="ctl"><button id="izq" aria-label="Girar a la izquierda">↺</button><button id="der" aria-label="Girar a la derecha">↻</button><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button></div></div>
 <aside><div id="filtros" aria-label="Mostrar u ocultar colores"></div><div id="ficha" aria-live="polite"></div></aside>
 </section>
