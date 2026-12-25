@@ -1,0 +1,1 @@
+{ "name": "mapa-el-nino-actualizador", "private": true, "type": "module", "dependencies": { "pdfjs-dist": "4.10.38" } }

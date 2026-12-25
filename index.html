@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mapa de El Niño Ecuador</title>
+<meta name="claude:search" content="Mapa 3D de Ecuador con el relieve real y un punto rojo, naranja o verde en cada provincia, según cuántas personas han sido afectadas por las lluvias de El Niño. Se puede girar, filtrar por color y tocar una provincia para ver sus cifras, los lugares afectados dentro de ella y videos de noticias. Incluye ríos desbordados, pronóstico, recomendaciones y fuentes oficiales con fecha.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b22);--ink:light-dark(#10242d,#eef4f5);--soft:light-dark(#4b616b,#a9bdc5);--line:light-dark(#d5dee1,#2b414b);--sea:light-dark(#0e5a75,#0a3a4d);--rojo:#e0231c;--naranja:#f58a07;--verde:#2fa84f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1,h2{font-stretch:80%;font-weight:750;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:17ch}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:18px;line-height:1.3}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
+.hero{background:var(--sea);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;min-height:min(860px,100vh)}
+.hero header{grid-column:1/-1;padding:26px max(5vw,16px) 4px;display:grid;gap:10px}
+.hero header p{max-width:64ch}
+.dato{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.dato p{font-size:16px;line-height:1.35}.dato #hora{max-width:44ch}#fecha{display:block;font-size:24px;font-stretch:85%;line-height:1.2}
+.dato a{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 18px;border-radius:8px;background:#fff;color:#10242d;text-decoration:none;font-weight:650;line-height:1.2}.dato a strong{font-size:30px;color:#c21a14;font-stretch:80%}
+#visor iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;display:block}
+#mapa{position:relative;min-height:540px;overflow:hidden}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+#lienzo:active{cursor:grabbing}
+#nombres button{position:absolute;left:0;top:0;border:0;background:#062c3bd9;color:#fff;font-size:14px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:4px;white-space:nowrap;will-change:transform}
+#nombres button[aria-pressed=true]{background:#fff;color:#10242d}
+#pista{position:absolute;z-index:1;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:flex;gap:10px;align-items:center;padding:8px 16px 8px 12px;border-radius:8px;background:#ffe14d;color:#10242d;font-weight:650;font-size:16px;line-height:1.25;pointer-events:none}#pista svg{width:18px;height:26px;flex:none}#pista path{stroke:#10242d;stroke-width:2.5}#pista circle{fill:var(--rojo)}
+#espera{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}
+.ctl{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.ctl button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#10242d;font-size:24px;line-height:1;display:grid;place-items:center}
+aside{padding:14px max(5vw,16px) 28px 8px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+#filtros{display:grid;gap:8px}
+#filtros button{display:grid;grid-template-columns:22px 1fr auto;gap:2px 12px;align-items:center;text-align:left;min-height:56px;padding:8px 14px;border:0;border-radius:8px;background:#ffffff1f;color:#fff}
+#filtros button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+#filtros i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:var(--c)}
+#filtros small{grid-column:2/-1;font-size:14px;line-height:1.3}
+#filtros b{font-size:18px}
+#ficha{background:var(--bg);color:var(--ink);border-radius:8px;padding:18px 20px;display:grid;gap:10px}
+#ficha h2{font-size:28px}#ficha .n{font-size:46px;font-weight:750;font-stretch:80%;line-height:1}
+#ficha dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:10px}
+#ficha dt{font-size:13px;color:var(--soft);line-height:1.25}#ficha dd{font-size:21px;font-weight:700}
+#ficha p{font-size:15px;line-height:1.42}
+#ficha #ver{background:var(--sea);color:#fff;padding:8px 16px;text-decoration:none;margin:0}#ficha button{justify-self:start;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.nivel{display:flex;gap:9px;align-items:center;font-weight:650}.nivel i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+dialog{width:min(860px,100%);max-width:100%;max-height:92vh;margin:auto;padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#04161ecc}
+.barra{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:4px 10px 4px 24px;background:var(--sea);color:#fff}
+.barra button{border:0;background:none;color:#fff;min-height:46px;padding:0 14px;font-weight:650}#atras{margin-left:-14px}#cerrar{margin-left:auto}
+#contenido{padding:22px 24px 30px;display:grid;gap:12px}#contenido h2{font-size:clamp(30px,5vw,42px);outline:0}#contenido h3{font-size:23px;font-stretch:85%;margin-top:14px}#contenido h4{margin:6px 0 0;font-size:16px}
+.cif{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;border-block:1px solid var(--line);padding-block:14px}.cif dt{font-size:14px;color:var(--soft);line-height:1.25}.cif dd{font-size:28px;font-weight:750;font-stretch:85%}
+.cif div{display:flex;flex-direction:column;justify-content:space-between}
+.nota{font-size:14px;color:var(--soft)}
+.lug{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lug button{display:grid;gap:2px;text-align:left;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:none;align-content:center;line-height:1.25}.lug button:hover{border-color:var(--ink)}.lug small{font-size:14px;color:var(--soft)}
+.dat{padding-left:20px}.dat li{margin-bottom:10px}.dat small{display:block;font-size:14px;color:var(--soft)}
+.vid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.vid a{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:14px;border-radius:8px;background:var(--sea);color:#fff;text-decoration:none;line-height:1.3}.vid circle{fill:var(--rojo)}.vid path{fill:#fff}.vid small{display:block;font-size:14px;margin-top:3px}.vid a:hover b{text-decoration:underline}
+.mas{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+@media(max-width:640px){dialog{max-height:100dvh;height:100dvh;border-radius:0}#contenido{padding:18px 16px 30px}.barra{padding-left:16px}.lug{grid-template-columns:repeat(2,minmax(0,1fr))}.cif{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aviso{background:var(--rojo);color:#fff;padding-block:16px;font-weight:600}
+#viejo{background:#ffe14d;color:#10242d;padding-block:14px;font-weight:600}
+#lista{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:22px;grid-auto-flow:column;grid-template-rows:repeat(12,auto)}
+#lista button{width:100%;border:0;border-bottom:1px solid var(--line);background:none;min-height:50px;padding:7px 0;display:grid;grid-template-columns:148px 1fr 76px;gap:12px;align-items:center;text-align:left}
+#lista span{height:16px;background:var(--c);min-width:4px;display:block}#lista b{text-align:right;font-variant-numeric:tabular-nums}
+#lista button:hover{background:color-mix(in srgb,var(--sea) 10%,transparent)}
+.rios{background:var(--sea);color:#fff}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:24px}
+.dos ul{padding-left:20px;margin:6px 0 16px}
+.dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:24px}
+.dias div{border-top:4px solid var(--sea);padding-top:12px;display:grid;gap:4px;align-content:start}.dias strong{font-size:23px;font-stretch:80%;line-height:1.15}
+.sub{max-width:68ch;margin-top:10px;margin-left:max(0px,(100% - 1240px)/2)!important}
+.hacer{background:#ffe14d;color:#10242d}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:24px}.hacer h3{font-size:23px;font-stretch:85%}.hacer ul{padding-left:20px;margin-top:10px}.hacer li{margin-bottom:10px}
+.hacer p{font-size:22px;font-weight:700;margin-top:12px}
+.origen{border-bottom:1px solid var(--line)}.origen .dos{margin-top:18px}.boton{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:8px 18px;border-radius:8px;background:var(--sea);color:#fff;font-weight:650;text-decoration:none}
+.fuentes{font-size:15px}.fuentes ul{padding-left:20px;margin-top:12px}.fuentes li{margin-bottom:8px;max-width:90ch}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}#mapa{min-height:min(620px,72vh)}aside{padding:4px max(5vw,16px) 28px}.dias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#mapa{min-height:440px}.dos,#lista{grid-template-columns:minmax(0,1fr)}#lista{grid-auto-flow:row;grid-template-rows:none}#lista button{grid-template-columns:120px 1fr 70px}.tres{grid-template-columns:minmax(0,1fr)}#nombres button{font-size:13px;padding:3px 6px}.hero header p{font-size:16px}}
+</style></head><body>
+<main>
+<section class="hero">
+<header><h1>Dónde golpea más El Niño en Ecuador</h1>
+<p>Cada punto es una provincia. Arrastra el mapa hacia los lados para girarlo.</p>
+<div class="dato"><p>Último informe oficial<strong id="fecha"></strong></p><p id="hora">La información se revisa cada hora: si sale un informe oficial nuevo, cambian las cifras y los colores.</p><a href="tel:911"><strong>911</strong>Emergencias (ECU 911)</a></div></header>
+<div id="mapa"><canvas id="lienzo" role="img" aria-label="Mapa 3D de Ecuador con un punto de color en cada provincia. Las mismas cifras están en la lista de más abajo."></canvas>
+<p id="pista"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 12v15"/><circle cx="10" cy="8" r="7"/></svg>Presiona un pin para ver los detalles de esa provincia</p><div id="nombres"></div><p id="espera">Cargando el mapa en 3D…</p>
+<div class="ctl"><button id="izq" aria-label="Girar a la izquierda">↺</button><button id="der" aria-label="Girar a la derecha">↻</button><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button></div></div>
+<aside><div id="filtros" aria-label="Mostrar u ocultar colores"></div><div id="ficha" aria-live="polite"></div></aside>
+</section>
+<div id="viejo" class="band" hidden></div>
+<div class="band aviso"><p>Verde no significa sin peligro. Las 24 provincias siguen en alerta roja por El Niño, y todas han tenido emergencias por lluvias.</p></div>
+<section class="band origen"><h2>Hicimos esta página para ayudar</h2>
+<div class="dos"><p>Queremos que cualquier persona encuentre más rápido los datos de su provincia. Las cifras de personas, viviendas, emergencias y ríos salen de los informes de la <strong>Secretaría Nacional de Gestión de Riesgos</strong>, del Gobierno de Ecuador. Las copiamos tal como aparecen, sin cambiarlas.</p>
+<div><p>Esta no es una página oficial. Los colores los pusimos nosotros según las personas afectadas, y el pronóstico viene del Inocar y del INAMHI.</p><a class="boton" id="informe">Ver el informe oficial</a></div></div></section>
+<section class="band"><h2>Personas afectadas en cada provincia</h2>
+<p class="sub">Personas afectadas o damnificadas por lluvias desde el 29 de agosto de 2026. Toca una provincia para ver sus lugares afectados y videos.</p>
+<ol id="lista"></ol></section>
+<section class="band rios"><h2 id="trios">Ríos desbordados</h2>
+<p class="sub">Situación al cierre del informe. Un río puede cambiar en pocas horas.</p>
+<div class="dos" id="rios"></div></section>
+<section class="band" id="pronostico"><h2>Las lluvias seguirán en los próximos días</h2>
+<p class="sub">Previsión del Inocar publicada el 23 de diciembre de 2026.</p>
+<div class="dias">
+<div><strong>Costa</strong><b>24 al 28 de diciembre</b><p>Lluvias fuertes y dispersas. Desde el 29, más hacia el norte y el interior.</p></div>
+<div><strong>Galápagos</strong><b>24 al 28 de diciembre</b><p>Se esperan lluvias en las islas.</p></div>
+<div><strong>Sierra</strong><b>26 al 29 de diciembre</b><p>Más probabilidad de lluvia intensa en Pichincha, Bolívar, Loja y Azuay.</p></div>
+<div><strong>Amazonía</strong><b>27 al 29 de diciembre</b><p>Sobre todo en el norte y cerca de la cordillera.</p></div>
+</div>
+<p class="sub" style="margin-top:28px"><strong>Alrededor del 2 de enero</strong> podrían crecer los ríos de Esmeraldas, y habría crecidas excepcionales en el sur de Manabí, Santa Elena y Guayas. La Organización Meteorológica Mundial calcula que El Niño seguirá, casi con seguridad, al menos hasta enero a marzo de 2027.</p></section>
+<section class="band hacer" id="consejos"><h2>Qué hacer si llueve fuerte</h2><p>Emergencias: <a href="tel:911">llama al 911</a></p>
+<div class="tres">
+<div><h3>Si se inunda</h3><ul><li>No cruces ríos, quebradas, puentes dañados ni calles inundadas, ni a pie ni en carro.</li><li>Corta la luz y cierra el gas solo si puedes hacerlo sin peligro.</li><li>Aléjate de postes y cables eléctricos.</li><li>Sal de inmediato si lo ordenan las autoridades o ves peligro.</li></ul></div>
+<div><h3>Si hay riesgo de deslizamiento</h3><ul><li>Estas son señales de alerta: grietas o hundimientos en el suelo, y árboles o cercas inclinados.</li><li>Si las ves, aléjate de la ladera y avisa a las autoridades.</li><li>Si la tierra se mueve, sal enseguida. No pierdas tiempo cargando cosas.</li><li>No camines sobre la tierra que se deslizó ni debajo de ella: puede volver a caer.</li></ul></div>
+<div><h3>Antes y después</h3><ul><li>Prepara una mochila para tres días: agua, comida, linterna, radio y botiquín.</li><li>Acuerda con tu familia por dónde salir, dónde encontrarse y quién ayuda a niños, adultos mayores y mascotas.</li><li>Limpia techos, canaletas y desagües.</li><li>No tomes agua ni comas alimentos que tocó la inundación.</li><li>Regresa a casa solo cuando las autoridades digan que es seguro.</li></ul></div>
+</div></section>
+<section class="band fuentes"><h2>De dónde sale la información</h2>
+<ul><li><strong>Cifras y ríos:</strong> <a id="fuente">Secretaría Nacional de Gestión de Riesgos, informe de lluvias</a>. Cubre desde el 29 de agosto y sus cifras pueden cambiar. <a href="https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/">Ver si hay un informe más nuevo</a>.</li>
+<li><strong>Colores:</strong> usan los niveles por población afectada del <a href="https://manualcoe.gestionderiesgos.gob.ec/wp-content/uploads/2018/04/Manual-del-COE.pdf">Manual del COE</a>. Rojo son los niveles 4 y 5 (más de 8.000 personas), naranja los niveles 2 y 3 (161 a 8.000) y verde el nivel 1 (hasta 160). Agruparlos en tres colores es decisión de esta página, no una alerta oficial. No tienen en cuenta cuánta gente vive en cada provincia.</li>
+<li><strong>Lugares y videos:</strong> los cantones salen del mismo informe. Los sectores de Guayaquil, de reportes de prensa con datos de Segura EP. Cada dato lleva su enlace. Los videos son de canales de YouTube y comprobamos que se publicaron en esta emergencia.</li>
+<li><strong>Alerta roja nacional:</strong> <a href="https://www.gestionderiesgos.gob.ec/niveles-de-alertas-y-declaratorias-vigentes-establecidas-por-la-sgr/">resolución SNGR-238-2026</a>.</li>
+<li><strong>Pronóstico:</strong> Inocar, publicado por <a href="https://www.eldiario.ec/ecuador/lluvias-en-ecuador-pronostico-navidad-crecidas-rios-23122026/">El Diario</a>, y <a href="https://servicios.inamhi.gob.ec/fenomeno-el-nino/">INAMHI</a>.</li>
+<li><strong>Recomendaciones:</strong> basadas en <a href="https://alertasecuador.gob.ec/el_nino/recomendaciones/">AlertasEcuador</a> y en la guía de <a href="https://www.gestionderiesgos.gob.ec/deslaves/">deslaves de Gestión de Riesgos</a>.</li>
+<li><strong>Mapa:</strong> relieve de Terrain Tiles y provincias de Natural Earth. Las montañas están exageradas y Galápagos está más cerca de lo real para que quepa. El punto marca la provincia, no un lugar exacto.</li></ul></section>
+</main>
+<dialog id="ventana" aria-labelledby="titulo"><div class="barra"><button id="atras" hidden></button><button id="cerrar">Cerrar ✕</button></div><div id="contenido"></div></dialog>
+<script src="datos.js"></script><script src="revisado.js"></script><script src="lugares.js"></script><script src="geo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const NIV=[{t:'Muy fuerte',d:'Más de 8.000 personas afectadas',c:'#e0231c'},{t:'Intermedio',d:'De 161 a 8.000 personas afectadas',c:'#f58a07'},{t:'Menos afectado',d:'Hasta 160 personas afectadas',c:'#2fa84f'}];
+const P=FILAS.map(([n,ev,per,fa,viv,des])=>({n,ev,per,fa,viv,des,k:per>8000?0:per>160?1:2}));
+const ver=[true,true,true];let sel=null;
+const clave=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?(\)|$)/g,'').replace(/[^a-z0-9]/g,'');
+const BIEN={duran:'Durán',santalucia:'Santa Lucía'},canton=c=>BIEN[clave(c)]||c;
+const y=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
+const rios=l=>[...new Set(l.map(x=>x.r.replace(/^Río /,'río ').replace(/^Estero /,'estero ')))].join(', ');
+const porCanton=(R,p)=>[...new Set((R||[]).filter(x=>x.p===p).map(x=>x.c))].map(c=>`${canton(c)} (${rios(R.filter(x=>x.p===p&&x.c===c))})`);
+window.APP={P,NIV,ver,clave,canton,rios,porCanton,get sel(){return sel},elegir,cambio(){}};
+const cifras=x=>`<dl><div><dt>Personas fallecidas</dt><dd>${f(x.fa)}</dd></div><div><dt>Viviendas afectadas</dt><dd>${f(x.viv)}</dd></div><div><dt>Emergencias por lluvias</dt><dd>${f(x.ev)}</dd></div></dl>`;
+function ficha(){
+  if(!sel){const t=INFORME.total;$('ficha').innerHTML=`<h2>Todo Ecuador</h2><div><div class="n">${f(t.per)}</div>personas afectadas</div>${cifras(t)}`;return}
+  const p=P.find(x=>x.n===sel),r=porCanton(DESBORDADOS,sel);
+  $('ficha').innerHTML=`<h2>${p.n}</h2><div class="nivel" style="--c:${NIV[p.k].c}"><i></i>${NIV[p.k].t}</div><div><div class="n">${f(p.per)}</div>personas afectadas</div>${cifras(p)}${HECHOS[sel]?`<p>${HECHOS[sel]}</p>`:''}${r.length?`<p><strong>Ríos desbordados:</strong> ${r.join('; ')}.</p>`:''}<button id="ver" class="boton">Ver lugares y videos</button><button id="todo">Ver todo Ecuador</button>`;
+  $('todo').onclick=()=>elegir(null);$('ver').onclick=()=>APP.abrir(sel);
+}
+function elegir(n){sel=n;if(n){const k=P.find(x=>x.n===n).k;if(!ver[k]){ver[k]=true;filtros()}}ficha();APP.cambio();if(n)APP.abrir?.(n)}
+function filtros(){$('filtros').innerHTML=NIV.map((v,i)=>`<button id="f${i}" aria-pressed="${ver[i]}" style="--c:${v.c}"><i></i><b>${v.t}</b><b>${P.filter(p=>p.k===i).length}</b><small>${v.d}</small></button>`).join('');NIV.forEach((v,i)=>$('f'+i).onclick=()=>{ver[i]=!ver[i];if(sel&&!ver[P.find(x=>x.n===sel).k]){sel=null;ficha()}filtros();$('f'+i).focus();APP.cambio()})}
+const mx=P[0].per;
+$('lista').innerHTML=P.map(p=>`<li><button data-n="${p.n}" style="--c:${NIV[p.k].c}">${p.n}<span style="width:${p.per/mx*100}%"></span><b>${f(p.per)}</b></button></li>`).join('');
+$('lista').onclick=e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.n)};
+const provs=R=>[...new Set((R||[]).map(x=>x.p))];
+const bl=(t,R)=>`<div><h3 style="font-size:24px;margin-bottom:12px">${t}</h3>${R?provs(R).map(k=>`<strong>${k}</strong><ul>${porCanton(R,k).map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''):`<p>No pudimos leer esta lista. Está en el <a href="${INFORME.url}">informe oficial</a>.</p>`}</div>`;
+if(provs(DESBORDADOS).length)$('trios').textContent=`Hay ríos desbordados en ${y(provs(DESBORDADOS))}`;
+$('rios').innerHTML=bl('Ya desbordados',DESBORDADOS)+bl('Con tendencia a subir',SUBIENDO);
+const c=new Date(CORTE),op={timeZone:'America/Guayaquil'};
+const cuando=d=>d.toLocaleDateString('es-EC',{...op,day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString('es-EC',{...op,hour:'2-digit',minute:'2-digit',hour12:false});
+$('fecha').textContent=cuando(c);
+if(window.REVISADO)$('hora').textContent+=` Última revisión: ${cuando(new Date(REVISADO))}.`;
+// El pronóstico está escrito a mano y vence el 30 de diciembre
+if(Date.now()>new Date('2026-12-30T00:00:00-05:00'))$('pronostico').innerHTML='<h2>Pronóstico del tiempo</h2><p class="sub">El pronóstico que teníamos ya pasó. Mira el más reciente en la página del <a href="https://servicios.inamhi.gob.ec/fenomeno-el-nino/">INAMHI</a>.</p>';
+$('fuente').href=$('informe').href=INFORME.url;$('informe').textContent='Ver el informe oficial n.º '+INFORME.n;$('fuente').textContent='Secretaría Nacional de Gestión de Riesgos, informe de lluvias n.º '+INFORME.n;
+const dias=Math.floor((Date.now()-c)/864e5);
+if(dias>=2){$('viejo').hidden=false;$('viejo').innerHTML=`<p>Estos datos tienen ${dias} días. La situación pudo cambiar: <a href="https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/">mira el informe oficial más reciente</a>.</p>`}
+filtros();ficha();
+}
+</script>
+<script src="ventana.js"></script>
+<script type="module" src="mapa.js"></script>
+</body></html>
