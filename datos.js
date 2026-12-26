@@ -1,21 +1,21 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-24T15:07:00-05:00";
-const INFORME = {"n":165,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_165_Lluvias_29082026_al_24122026_15h07.pdf","total":{"ev":3494,"fa":89,"per":369209,"viv":90384,"des":362}};
+const CORTE = "2026-12-25T16:19:00-05:00";
+const INFORME = {"n":166,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_166_Lluvias_29082026_al_25122026_16h19.pdf","total":{"ev":3564,"fa":101,"per":372017,"viv":92154,"des":369}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",377,117721,8,14325,40],
-  ["Guayas",839,78608,14,17947,4],
-  ["Manabí",402,66664,34,24189,144],
-  ["Esmeraldas",245,52029,0,17050,27],
-  ["El Oro",232,20069,4,8101,5],
-  ["Santa Elena",181,12198,6,3281,11],
+  ["Los Ríos",381,117410,8,14325,40],
+  ["Guayas",848,78608,14,17947,4],
+  ["Manabí",410,69748,34,25966,144],
+  ["Esmeraldas",279,52057,12,17050,34],
+  ["El Oro",232,20074,4,8101,5],
+  ["Santa Elena",187,12198,6,3282,11],
   ["Galápagos",24,8442,2,3310,0],
-  ["Bolívar",203,5073,3,735,77],
-  ["Loja",106,4606,0,507,15],
-  ["Santo Domingo",129,958,5,276,15],
+  ["Bolívar",205,5073,3,727,77],
+  ["Loja",107,4606,0,507,15],
+  ["Santo Domingo",131,960,5,276,15],
   ["Azuay",110,580,4,145,3],
-  ["Pichincha",242,552,1,183,3],
-  ["Cotopaxi",84,431,1,34,6],
+  ["Pichincha",244,552,1,183,3],
+  ["Cotopaxi",85,431,1,34,6],
   ["Chimborazo",72,323,3,60,1],
   ["Carchi",28,218,0,65,0],
   ["Imbabura",55,200,2,48,2],
@@ -23,13 +23,43 @@ const FILAS = [
   ["Orellana",19,145,0,35,1],
   ["Pastaza",15,98,0,26,3],
   ["Morona Santiago",33,64,0,14,3],
-  ["Cañar",33,53,0,11,2],
+  ["Cañar",34,53,0,11,2],
   ["Napo",28,10,0,3,0],
   ["Tungurahua",8,4,0,1,0],
   ["Sucumbíos",2,4,0,1,0]
 ];
 // Ríos {p: provincia, c: cantón, r: río}; null si no se pudieron leer completos
 const DESBORDADOS = [
+ {
+  "p": "Esmeraldas",
+  "c": "Atacames",
+  "r": "Río Atacames"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Atacames",
+  "r": "Estero Same"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Esmeraldas",
+  "r": "Río Esmeraldas"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Esmeraldas",
+  "r": "Río Teaone"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Muisne",
+  "r": "Río Salima"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Quininde",
+  "r": "Río Viche"
+ },
  {
   "p": "Guayas",
   "c": "Balzar",
@@ -54,6 +84,26 @@ const DESBORDADOS = [
   "p": "Guayas",
   "c": "Colimes",
   "r": "Río Daule"
+ },
+ {
+  "p": "Guayas",
+  "c": "Daule",
+  "r": "Río Pula"
+ },
+ {
+  "p": "Guayas",
+  "c": "Guayaquil",
+  "r": "Río Gato"
+ },
+ {
+  "p": "Guayas",
+  "c": "Guayaquil",
+  "r": "Río Palo"
+ },
+ {
+  "p": "Guayas",
+  "c": "Guayaquil",
+  "r": "Río Guayas"
  },
  {
   "p": "Guayas",
@@ -104,13 +154,23 @@ const DESBORDADOS = [
   "p": "Los Ríos",
   "c": "Puebloviejo",
   "r": "Estero Hondo"
+ },
+ {
+  "p": "Santa Elena",
+  "c": "Santa Elena",
+  "r": "Río Miñay"
+ },
+ {
+  "p": "Santa Elena",
+  "c": "Santa Elena",
+  "r": "Río Dos Bocas"
  }
 ];
 const SUBIENDO = [
  {
-  "p": "Guayas",
-  "c": "Guayaquil",
-  "r": "Río Guayas"
+  "p": "Esmeraldas",
+  "c": "Esmeraldas",
+  "r": "Río Esmeraldas"
  },
  {
   "p": "Guayas",
@@ -198,9 +258,19 @@ const SUBIENDO = [
   "r": "Río Vinces"
  },
  {
+  "p": "Manabí",
+  "c": "Manta",
+  "r": "Río Manta"
+ },
+ {
   "p": "Orellana",
   "c": "Aguarico",
   "r": "Río Napo"
+ },
+ {
+  "p": "Santo Domingo",
+  "c": "Santo Domingo",
+  "r": "Río Cristal"
  }
 ];
 // fa = fallecidas, alb = personas en albergues
@@ -285,6 +355,18 @@ const CANTONES = {
    "alb": 143
   }
  },
+ "Esmeraldas": {
+  "Esmeraldas": {
+   "fa": 8,
+   "alb": 8
+  },
+  "Atacames": {
+   "fa": 4
+  },
+  "Muisne": {
+   "alb": 14
+  }
+ },
  "El Oro": {
   "Santa Rosa": {
    "fa": 1
@@ -305,10 +387,10 @@ const CANTONES = {
   },
   "Santa Elena": {
    "fa": 4,
-   "alb": 176
+   "alb": 171
   },
   "Salinas": {
-   "alb": 31
+   "alb": 36
   }
  },
  "Galápagos": {
