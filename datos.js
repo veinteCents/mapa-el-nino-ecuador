@@ -1,19 +1,19 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-25T16:19:00-05:00";
-const INFORME = {"n":166,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_166_Lluvias_29082026_al_25122026_16h19.pdf","total":{"ev":3564,"fa":101,"per":372017,"viv":92154,"des":369}};
+const CORTE = "2026-12-26T10:48:00-05:00";
+const INFORME = {"n":167,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_167_Lluvias_29082026_al_26122026_10h48.pdf","total":{"ev":3582,"fa":106,"per":373030,"viv":92449,"des":369}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",381,117410,8,14325,40],
+  ["Los Ríos",381,117449,8,14325,40],
   ["Guayas",848,78608,14,17947,4],
-  ["Manabí",410,69748,34,25966,144],
-  ["Esmeraldas",279,52057,12,17050,34],
-  ["El Oro",232,20074,4,8101,5],
-  ["Santa Elena",187,12198,6,3282,11],
+  ["Manabí",411,70709,34,26258,144],
+  ["Esmeraldas",290,52061,17,17051,34],
+  ["El Oro",233,20074,4,8101,5],
+  ["Santa Elena",189,12200,6,3283,11],
   ["Galápagos",24,8442,2,3310,0],
   ["Bolívar",205,5073,3,727,77],
-  ["Loja",107,4606,0,507,15],
+  ["Loja",109,4613,0,508,15],
   ["Santo Domingo",131,960,5,276,15],
-  ["Azuay",110,580,4,145,3],
+  ["Azuay",111,580,4,145,3],
   ["Pichincha",244,552,1,183,3],
   ["Cotopaxi",85,431,1,34,6],
   ["Chimborazo",72,323,3,60,1],
@@ -34,31 +34,6 @@ const DESBORDADOS = [
   "p": "Esmeraldas",
   "c": "Atacames",
   "r": "Río Atacames"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Estero Same"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Esmeraldas",
-  "r": "Río Esmeraldas"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Esmeraldas",
-  "r": "Río Teaone"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Muisne",
-  "r": "Río Salima"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Quininde",
-  "r": "Río Viche"
  },
  {
   "p": "Guayas",
@@ -92,6 +67,16 @@ const DESBORDADOS = [
  },
  {
   "p": "Guayas",
+  "c": "Duran",
+  "r": "Río Guayas"
+ },
+ {
+  "p": "Guayas",
+  "c": "Guayaquil",
+  "r": "Estero Salado"
+ },
+ {
+  "p": "Guayas",
   "c": "Guayaquil",
   "r": "Río Gato"
  },
@@ -109,16 +94,6 @@ const DESBORDADOS = [
   "p": "Guayas",
   "c": "Milagro",
   "r": "Estero Los Monos"
- },
- {
-  "p": "Guayas",
-  "c": "Milagro",
-  "r": "Río Milagro"
- },
- {
-  "p": "Guayas",
-  "c": "Milagro",
-  "r": "Río Venecia"
  },
  {
   "p": "Guayas",
@@ -142,6 +117,11 @@ const DESBORDADOS = [
  },
  {
   "p": "Guayas",
+  "c": "Samborondon",
+  "r": "Río Daule"
+ },
+ {
+  "p": "Guayas",
   "c": "Santa Lucia",
   "r": "Río Daule"
  },
@@ -154,23 +134,43 @@ const DESBORDADOS = [
   "p": "Los Ríos",
   "c": "Puebloviejo",
   "r": "Estero Hondo"
- },
- {
-  "p": "Santa Elena",
-  "c": "Santa Elena",
-  "r": "Río Miñay"
- },
- {
-  "p": "Santa Elena",
-  "c": "Santa Elena",
-  "r": "Río Dos Bocas"
  }
 ];
 const SUBIENDO = [
  {
   "p": "Esmeraldas",
+  "c": "Atacames",
+  "r": "Estero Same"
+ },
+ {
+  "p": "Esmeraldas",
   "c": "Esmeraldas",
   "r": "Río Esmeraldas"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Esmeraldas",
+  "r": "Río Esmeraldas"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Esmeraldas",
+  "r": "Río Teaone"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Muisne",
+  "r": "Río Salima"
+ },
+ {
+  "p": "Esmeraldas",
+  "c": "Quininde",
+  "r": "Río Viche"
+ },
+ {
+  "p": "Guayas",
+  "c": "Milagro",
+  "r": "Río Milagro"
  },
  {
   "p": "Guayas",
@@ -179,8 +179,13 @@ const SUBIENDO = [
  },
  {
   "p": "Guayas",
-  "c": "Simón Bolívar",
+  "c": "Simon Bolivar",
   "r": "Río Los Amarillos"
+ },
+ {
+  "p": "Loja",
+  "c": "Zapotillo",
+  "r": "Quebrada Paletillas"
  },
  {
   "p": "Los Ríos",
@@ -258,16 +263,6 @@ const SUBIENDO = [
   "r": "Río Vinces"
  },
  {
-  "p": "Manabí",
-  "c": "Manta",
-  "r": "Río Manta"
- },
- {
-  "p": "Orellana",
-  "c": "Aguarico",
-  "r": "Río Napo"
- },
- {
   "p": "Santo Domingo",
   "c": "Santo Domingo",
   "r": "Río Cristal"
@@ -285,7 +280,7 @@ const CANTONES = {
   },
   "Babahoyo": {
    "fa": 2,
-   "alb": 201
+   "alb": 210
   },
   "Montalvo": {
    "alb": 36
@@ -297,7 +292,7 @@ const CANTONES = {
    "alb": 43
   },
   "Vinces": {
-   "alb": 47
+   "alb": 48
   }
  },
  "Guayas": {
@@ -309,7 +304,7 @@ const CANTONES = {
   },
   "Santa Lucia": {
    "fa": 1,
-   "alb": 48
+   "alb": 50
   },
   "Nobol": {
    "fa": 1
@@ -324,7 +319,7 @@ const CANTONES = {
    "alb": 117
   },
   "Milagro": {
-   "alb": 300
+   "alb": 243
   },
   "Salitre": {
    "alb": 11
@@ -357,14 +352,15 @@ const CANTONES = {
  },
  "Esmeraldas": {
   "Esmeraldas": {
-   "fa": 8,
-   "alb": 8
+   "fa": 13,
+   "alb": 138
   },
   "Atacames": {
-   "fa": 4
+   "fa": 4,
+   "alb": 73
   },
   "Muisne": {
-   "alb": 14
+   "alb": 25
   }
  },
  "El Oro": {
@@ -387,7 +383,7 @@ const CANTONES = {
   },
   "Santa Elena": {
    "fa": 4,
-   "alb": 171
+   "alb": 180
   },
   "Salinas": {
    "alb": 36
@@ -396,7 +392,7 @@ const CANTONES = {
  "Galápagos": {
   "Santa Cruz": {
    "fa": 2,
-   "alb": 132
+   "alb": 125
   }
  },
  "Bolívar": {
