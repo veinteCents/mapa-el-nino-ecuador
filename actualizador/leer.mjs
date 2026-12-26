@@ -59,9 +59,18 @@ export function interpretar(L) {
 
   // 4. Cifras por provincia
   const T = tramo(L, /^4\. Detalle de afectaciones por provincias/, /Recurrencia de eventos/);
-  const cab = T.map(l => texto(l).replace(/\s/g, '')).find(t => t.includes('Personasimpactadas') && t.includes('Viviendasdestruidas')) || '';
-  let pos = -1;
-  for (const c of COLUMNAS) { const p = cab.indexOf(c.replace(/\s/g, ''), pos + 1); if (p < 0) throw Error('Cambió la columna ' + c); pos = p; }
+  const cabeceras = T.slice(0, T.findIndex(l => prov(l.c[1]?.s || ''))).map(l => texto(l).replace(/\s/g, ''));
+  const cab = cabeceras.find(t => t.includes('Personasimpactadas') && t.includes('Viviendasdestruidas')) || '';
+  // Un título puede venir partido ("Per" en la cabecera y "sonas fallecidas" en otra línea): vale si el resto está en una línea suelta
+  const sueltas = cabeceras.filter(t => t !== cab);
+  let pos = 0;
+  for (const c of COLUMNAS.map(c => c.replace(/\s/g, ''))) {
+    let p = cab.indexOf(c, pos), k = c.length;
+    while (p !== pos && --k >= 3) if (cab.startsWith(c.slice(0, k), pos) && sueltas.some(t => t.startsWith(c.slice(k)))) p = pos;
+    if (p < 0) throw Error('Cambió la columna ' + c);
+    pos = p + Math.min(k < 3 ? c.length : k, c.length);
+    if (cab[pos] === 's') pos++; // "fallecidas"
+  }
   const leeFila = l => {
     const v = l.c.slice(2).map(c => num(c.s));
     if (v.length !== 23 || v.some(Number.isNaN)) throw Error('Fila ilegible: ' + texto(l));
