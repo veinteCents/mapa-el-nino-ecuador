@@ -1,53 +1,11 @@
 name: Actualizar mapa
-on:
-  schedule:
-    - cron: '23,53 * * * *' # dos intentos por hora: GitHub a veces se salta alguno
-  workflow_dispatch:
-    inputs:
-      repetir: { description: 'Volver a leer el informe actual', type: boolean, default: false }
-  push:
-    branches: [main]
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-concurrency:
-  group: mapa
+on: workflow_dispatch
+permissions: { contents: read }
 jobs:
-  mapa:
+  ver:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.pub.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm ci --no-audit --no-fund
-        working-directory: actualizador
-      - name: Buscar informe oficial nuevo
-        id: datos
-        continue-on-error: true
-        env: { REPETIR: '${{ inputs.repetir }}' }
-        run: node actualizador/actualizar.mjs
-      - name: Guardar las cifras nuevas
-        run: |
-          git diff --quiet -- datos.js && exit 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add datos.js
-          git commit -m "Cifras del informe $(grep -oE '"n":[0-9]+' datos.js | head -1 | cut -d: -f2)"
-          git push
-      - name: Preparar la página
-        run: mkdir sitio && cp *.html *.js sitio/
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: sitio }
-      - id: pub
-        uses: actions/deploy-pages@v4
-      # Marca el fallo (GitHub avisa por correo) solo si la revisión falló y los datos ya tienen más de un día
-      - name: Avisar si los datos se quedaron viejos
-        if: steps.datos.outcome == 'failure'
-        run: |
-          corte=$(grep -oE 'CORTE = "[^"]+' datos.js | cut -d'"' -f2)
-          [ $(( $(date +%s) - $(date -d "$corte" +%s) )) -lt 129600 ] || { echo "::error::El informe no se puede leer desde hace más de un día"; exit 1; }
+      - run: cd actualizador && npm ci --no-audit --no-fund && node ver.mjs
