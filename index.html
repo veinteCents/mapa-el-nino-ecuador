@@ -79,7 +79,7 @@ dialog::backdrop{background:#04161ecc}
 .hacer{background:#ffe14d;color:#10242d}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:24px}.hacer h3{font-size:23px;font-stretch:85%}.hacer ul{padding-left:20px;margin-top:10px}.hacer li{margin-bottom:10px}
 .hacer p{font-size:22px;font-weight:700;margin-top:12px}
 .origen{border-bottom:1px solid var(--line)}.origen .dos{margin-top:18px}.boton{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:8px 18px;border-radius:8px;background:var(--sea);color:#fff;font-weight:650;text-decoration:none}
-.fuentes{font-size:15px}.fuentes ul{padding-left:20px;margin-top:12px}.fuentes li{margin-bottom:8px;max-width:90ch}
+.firma{display:block;margin-top:14px;font-size:19px;font-stretch:85%}.pie{background:var(--sea);color:#fff;padding-block:22px;text-align:center}.fuentes{font-size:15px}.fuentes ul{padding-left:20px;margin-top:12px}.fuentes li{margin-bottom:8px;max-width:90ch}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}#mapa{min-height:min(620px,72vh)}aside{padding:4px max(5vw,16px) 28px}.dias{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#mapa{min-height:620px}.dos,#lista{grid-template-columns:minmax(0,1fr)}#lista{grid-auto-flow:row;grid-template-rows:none}#lista button{grid-template-columns:120px 1fr 70px}.tres{grid-template-columns:minmax(0,1fr)}#nombres button{font-size:12.5px;font-stretch:88%;padding:6px 5px 6px 4px;border-left-width:4px}.hero header p{font-size:16px}}
 </style></head><body>
@@ -96,7 +96,7 @@ dialog::backdrop{background:#04161ecc}
 <div id="viejo" class="band" hidden></div>
 <div class="band aviso"><p>Verde no significa sin peligro. Las 24 provincias siguen en alerta roja por El Niño, y todas han tenido emergencias por lluvias.</p></div>
 <section class="band origen"><h2>Hicimos esta página para ayudar</h2>
-<div class="dos"><p>Queremos que cualquier persona encuentre más rápido los datos de su provincia. Las cifras de personas, viviendas, emergencias y ríos salen de los informes de la <strong>Secretaría Nacional de Gestión de Riesgos</strong>, del Gobierno de Ecuador. Las copiamos tal como aparecen, sin cambiarlas.</p>
+<div class="dos"><p>Queremos que cualquier persona encuentre más rápido los datos de su provincia. Las cifras de personas, viviendas, emergencias y ríos salen de los informes de la <strong>Secretaría Nacional de Gestión de Riesgos</strong>, del Gobierno de Ecuador. Las copiamos tal como aparecen, sin cambiarlas.<strong class="firma">De parte de Tecnologías VATS</strong></p>
 <div><p>Esta no es una página oficial. Los colores los pusimos nosotros según las personas afectadas, y el pronóstico viene del Inocar y del INAMHI.</p><a class="boton" id="informe">Ver el informe oficial</a></div></div></section>
 <section class="band"><h2>Personas afectadas en cada provincia</h2>
 <p class="sub">Personas afectadas o damnificadas por lluvias desde el 29 de agosto de 2026. Toca una provincia para ver sus lugares afectados y videos.</p>
@@ -128,6 +128,7 @@ dialog::backdrop{background:#04161ecc}
 <li><strong>Recomendaciones:</strong> basadas en <a href="https://alertasecuador.gob.ec/el_nino/recomendaciones/">AlertasEcuador</a> y en la guía de <a href="https://www.gestionderiesgos.gob.ec/deslaves/">deslaves de Gestión de Riesgos</a>.</li>
 <li><strong>Mapa:</strong> relieve de Terrain Tiles y provincias de Natural Earth. Las montañas están exageradas y Galápagos está más cerca de lo real para que quepa. El punto marca la provincia, no un lugar exacto.</li></ul></section>
 </main>
+<footer class="band pie">De parte de <strong>Tecnologías VATS</strong></footer>
 <dialog id="ventana" aria-labelledby="titulo"><div class="barra"><button id="atras" hidden></button><button id="cerrar">Cerrar ✕</button></div><div id="contenido"></div></dialog>
 <script src="datos.js"></script><script src="revisado.js"></script><script src="lugares.js"></script><script src="geo.js"></script>
 <script>
