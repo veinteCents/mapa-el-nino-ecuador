@@ -40,7 +40,7 @@ jobs:
           git commit -m "Cifras del informe $(grep -oE '"n":[0-9]+' datos.js | head -1 | cut -d: -f2)"
           git push
       - name: Preparar la página
-        run: mkdir sitio && cp *.html *.js sitio/
+        run: mkdir sitio && cp *.html *.js *.jpg sitio/
       - uses: actions/upload-pages-artifact@v3
         with: { path: sitio }
       - id: pub

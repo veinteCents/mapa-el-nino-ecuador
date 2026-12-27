@@ -25,6 +25,7 @@ function provincia(n, volver) {
   $('atras').hidden = true;
   pon(`<h2 id="titulo" tabindex="-1">${n}</h2><div class="nivel" style="--c:${NIV[p.k].c}"><i></i>${NIV[p.k].t}</div>
   <dl class="cif">${cifra(p.per, 'Personas afectadas')}${cifra(p.fa, 'Personas fallecidas')}${cifra(p.viv, 'Viviendas afectadas')}${cifra(p.des, 'Viviendas destruidas')}${cifra(p.ev, 'Emergencias por lluvias')}</dl>
+  <p class="nota">Fuente: <a href="${INFORME.url}">Gestión de Riesgos, informe n.º ${INFORME.n}</a>. Datos hasta el ${APP.cuando()}.</p>
   ${r.length ? `<p class="ult"><strong>Ríos desbordados:</strong> ${r.join('; ')}.</p>` : ''}
   <h3>Lugares afectados</h3>${L.length ? `<p class="nota">Toca un lugar para ver sus datos y videos.</p>` + grupos.map(g => `${g ? `<h4>${g}</h4>` : ''}<div class="lug">${L.map((l, i) => (l.g || '') === g ? `<button id="l${i}" data-i="${i}"><b>${l.n}</b><small>${resumen(l)}</small></button>` : '').join('')}</div>`).join('') + `<p class="nota">Son los lugares que nombran el informe oficial y la prensa. Puede haber más.</p>`
     : `<p>El informe oficial no detalla qué lugares de ${n} están afectados.</p>`}`, volver);
