@@ -87,7 +87,7 @@ dialog::backdrop{background:#04161ecc}
 <section class="hero">
 <header><h1>Dónde golpea más El Niño en Ecuador</h1>
 <p>Cada punto es una provincia. Arrastra el mapa para girarlo y acércalo con dos dedos.</p>
-<div class="dato"><p>Fuente: <a id="origen">Gestión de Riesgos</a>, datos hasta el<strong id="fecha"></strong></p><p id="hora">Buscamos informes nuevos varias veces al día.</p></div></header>
+<div class="dato"><p>Última actualización de datos:<strong id="fecha"></strong></p><p id="hora">Fuente: <a id="origen">Gestión de Riesgos</a>. Buscamos informes nuevos varias veces al día.</p></div></header>
 <div id="mapa"><canvas id="lienzo" role="img" aria-label="Mapa 3D de Ecuador con un punto de color en cada provincia. Las mismas cifras están en la lista de más abajo."></canvas>
 <p id="pista"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 12v15"/><circle cx="10" cy="8" r="7"/></svg>Presiona un pin o su nombre para ver los detalles</p><svg id="guias" aria-hidden="true"></svg><div id="nombres"></div><p id="espera">Cargando el mapa en 3D…</p>
 <div class="ctl"><button id="izq" aria-label="Girar a la izquierda">↺</button><button id="der" aria-label="Girar a la derecha">↻</button><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button></div></div>
@@ -142,7 +142,7 @@ const BIEN={duran:'Durán',santalucia:'Santa Lucía'},canton=c=>BIEN[clave(c)]||
 const y=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' y '+l.at(-1);
 const rios=l=>[...new Set(l.map(x=>x.r.replace(/^Río /,'río ').replace(/^Estero /,'estero ')))].join(', ');
 const porCanton=(R,p)=>[...new Set((R||[]).filter(x=>x.p===p).map(x=>x.c))].map(c=>`${canton(c)} (${rios(R.filter(x=>x.p===p&&x.c===c))})`);
-window.APP={cuando:()=>$('fecha').textContent,P,NIV,ver,clave,canton,rios,porCanton,get sel(){return sel},elegir,cambio(){}};
+window.APP={cuando:()=>cuando(c),P,NIV,ver,clave,canton,rios,porCanton,get sel(){return sel},elegir,cambio(){}};
 const cifras=x=>`<dl><div><dt>Personas fallecidas</dt><dd>${f(x.fa)}</dd></div><div><dt>Viviendas afectadas</dt><dd>${f(x.viv)}</dd></div><div><dt>Emergencias por lluvias</dt><dd>${f(x.ev)}</dd></div></dl>`;
 function ficha(){
   if(!sel){const t=INFORME.total;$('ficha').innerHTML=`<h2>Todo Ecuador</h2><div><div class="n">${f(t.per)}</div>personas afectadas</div>${cifras(t)}`;return}
@@ -161,8 +161,7 @@ if(provs(DESBORDADOS).length)$('trios').textContent=`Hay ríos desbordados en ${
 $('rios').innerHTML=bl('Ya desbordados',DESBORDADOS)+bl('Con tendencia a subir',SUBIENDO);
 const c=new Date(CORTE),op={timeZone:'America/Guayaquil'};
 const cuando=d=>d.toLocaleDateString('es-EC',{...op,day:'numeric',month:'long',year:'numeric'})+', '+d.toLocaleTimeString('es-EC',{...op,hour:'2-digit',minute:'2-digit',hour12:false});
-$('fecha').textContent=cuando(c);
-if(window.REVISADO)$('hora').textContent+=` Última revisión: ${cuando(new Date(REVISADO))}.`;
+$('fecha').textContent=cuando(c).replace(/ de \d{4}/,'');
 // El pronóstico está escrito a mano y vence el 30 de diciembre
 if(Date.now()>new Date('2026-12-30T00:00:00-05:00'))$('pronostico').innerHTML='<h2>Pronóstico del tiempo</h2><p class="sub">El pronóstico que teníamos ya pasó. Mira el más reciente en la página del <a href="https://servicios.inamhi.gob.ec/fenomeno-el-nino/">INAMHI</a>.</p>';
 $('origen').href=$('fuente').href=$('informe').href=INFORME.url;$('informe').textContent='Ver el informe oficial n.º '+INFORME.n;$('fuente').textContent='Secretaría Nacional de Gestión de Riesgos, informe de lluvias n.º '+INFORME.n;
