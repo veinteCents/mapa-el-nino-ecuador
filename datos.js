@@ -1,28 +1,28 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-27T19:30:00-05:00";
-const INFORME = {"n":170,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_170_Lluvias_29082026_al_27122026_19h30.pdf","total":{"ev":3622,"fa":108,"per":380408,"viv":94735,"des":378}};
+const CORTE = "2026-12-28T17:00:00-05:00";
+const INFORME = {"n":171,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_171_Lluvias_29082026_al_28122026_15h42.pdf","total":{"ev":3656,"fa":108,"per":382624,"viv":95309,"des":380}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",384,119591,8,15477,40],
-  ["Guayas",849,78808,15,17997,4],
-  ["Manabí",411,72080,34,26875,144],
-  ["Esmeraldas",295,53752,18,17051,37],
-  ["El Oro",236,20992,4,8348,5],
-  ["Santa Elena",191,13255,6,3503,17],
-  ["Galápagos",24,8442,2,3310,0],
-  ["Bolívar",205,5073,3,727,77],
-  ["Loja",117,4614,0,508,15],
-  ["Santo Domingo",131,960,5,276,15],
-  ["Azuay",112,580,4,145,3],
+  ["Los Ríos",386,119631,8,15487,40],
+  ["Guayas",853,81988,15,18841,4],
+  ["Manabí",414,72080,34,26875,144],
+  ["Esmeraldas",298,54096,18,17051,37],
+  ["El Oro",239,21032,4,8368,5],
+  ["Santa Elena",192,11554,6,3158,24],
+  ["Galápagos",24,8527,2,3310,0],
+  ["Bolívar",207,5084,3,730,77],
+  ["Loja",125,4753,0,508,15],
+  ["Santo Domingo",131,1026,5,312,9],
+  ["Azuay",113,580,4,145,3],
   ["Pichincha",244,552,1,183,3],
   ["Cotopaxi",86,431,1,34,6],
-  ["Chimborazo",72,323,3,60,1],
+  ["Chimborazo",76,323,3,60,2],
   ["Carchi",28,218,0,65,0],
-  ["Imbabura",55,200,2,48,2],
+  ["Imbabura",56,203,2,49,2],
   ["Zamora Chinchipe",28,159,2,37,0],
   ["Orellana",19,145,0,35,1],
   ["Pastaza",21,98,0,26,3],
-  ["Morona Santiago",37,64,0,14,3],
+  ["Morona Santiago",39,73,0,19,3],
   ["Cañar",37,53,0,11,2],
   ["Napo",30,10,0,3,0],
   ["Tungurahua",8,4,0,1,0],
@@ -37,63 +37,18 @@ const DESBORDADOS = [
  },
  {
   "p": "Guayas",
-  "c": "Balzar",
-  "r": "Río Chicompe"
- },
- {
-  "p": "Guayas",
-  "c": "Balzar",
-  "r": "Río Puca"
- },
- {
-  "p": "Guayas",
-  "c": "Balzar",
-  "r": "Río Macul"
- },
- {
-  "p": "Guayas",
-  "c": "Balzar",
-  "r": "Río Pucón"
- },
- {
-  "p": "Guayas",
-  "c": "Colimes",
-  "r": "Río Daule"
- },
- {
-  "p": "Guayas",
-  "c": "Daule",
-  "r": "Río Pula"
- },
- {
-  "p": "Guayas",
-  "c": "Naranjal",
-  "r": "Río Tixay"
- },
- {
-  "p": "Guayas",
-  "c": "Naranjal",
-  "r": "Estero San Jacinto"
- },
- {
-  "p": "Guayas",
-  "c": "Palestina",
-  "r": "Río Daule"
- },
- {
-  "p": "Guayas",
-  "c": "Pedro Carbo",
-  "r": "Río Bachillero"
- },
- {
-  "p": "Guayas",
-  "c": "Santa Lucia",
-  "r": "Río Daule"
+  "c": "Milagro",
+  "r": "Río Milagro"
  },
  {
   "p": "Los Ríos",
   "c": "Babahoyo",
   "r": "Río Chilintomo"
+ },
+ {
+  "p": "Los Ríos",
+  "c": "Babahoyo",
+  "r": "Río La Clementina"
  },
  {
   "p": "Los Ríos",
@@ -134,8 +89,8 @@ const SUBIENDO = [
  },
  {
   "p": "Guayas",
-  "c": "San Jacinto de Yaguachi",
-  "r": "Río Yaguachi"
+  "c": "Santa Lucia",
+  "r": "Río Daule"
  },
  {
   "p": "Guayas",
@@ -230,7 +185,7 @@ const CANTONES = {
   },
   "Babahoyo": {
    "fa": 2,
-   "alb": 210
+   "alb": 205
   },
   "Montalvo": {
    "alb": 36
@@ -272,7 +227,7 @@ const CANTONES = {
    "alb": 117
   },
   "Milagro": {
-   "alb": 118
+   "alb": 17
   },
   "Salitre": {
    "alb": 11
@@ -297,7 +252,7 @@ const CANTONES = {
    "alb": 8
   },
   "Portoviejo": {
-   "alb": 71
+   "alb": 108
   },
   "Sucre": {
    "alb": 143
@@ -306,11 +261,11 @@ const CANTONES = {
  "Esmeraldas": {
   "Esmeraldas": {
    "fa": 14,
-   "alb": 364
+   "alb": 446
   },
   "Atacames": {
    "fa": 4,
-   "alb": 240
+   "alb": 300
   },
   "Muisne": {
    "alb": 25
@@ -345,7 +300,7 @@ const CANTONES = {
  "Galápagos": {
   "Santa Cruz": {
    "fa": 2,
-   "alb": 125
+   "alb": 110
   }
  },
  "Bolívar": {
