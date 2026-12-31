@@ -1,35 +1,40 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-29T15:09:00-05:00";
-const INFORME = {"n":173,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_173_Lluvias_29082026_al_29122026_15h09.pdf","total":{"ev":3734,"fa":111,"per":385096,"viv":97009,"des":406}};
+const CORTE = "2026-12-30T11:00:00-05:00";
+const INFORME = {"n":174,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_174_Lluvias_29082026_al_30122026_11h00.pdf","total":{"ev":3774,"fa":112,"per":392144,"viv":100693,"des":498}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",391,119753,8,16345,40],
-  ["Guayas",867,82426,15,18906,4],
-  ["Manabí",430,73190,34,27481,146],
-  ["Esmeraldas",300,54116,21,17051,37],
-  ["El Oro",246,21036,4,8387,5],
-  ["Santa Elena",199,12271,6,3298,48],
+  ["Los Ríos",392,120022,8,16364,40],
+  ["Guayas",886,82426,15,18906,4],
+  ["Manabí",436,73694,34,27565,146],
+  ["Esmeraldas",302,60383,21,20632,129],
+  ["El Oro",247,21037,4,8388,5],
+  ["Santa Elena",200,12271,6,3298,48],
   ["Galápagos",24,8527,2,3310,0],
-  ["Bolívar",211,5087,3,731,77],
+  ["Bolívar",213,5087,3,731,77],
   ["Loja",126,4767,0,508,15],
   ["Santo Domingo",132,1026,5,312,9],
-  ["Azuay",115,588,4,146,3],
-  ["Pichincha",247,556,1,188,3],
-  ["Cotopaxi",90,431,1,34,6],
-  ["Chimborazo",80,325,3,61,2],
-  ["Carchi",28,218,0,65,0],
+  ["Azuay",117,588,4,147,3],
+  ["Pichincha",249,556,1,188,3],
+  ["Cotopaxi",91,431,1,34,6],
+  ["Chimborazo",81,325,3,61,2],
+  ["Carchi",30,218,1,65,0],
   ["Imbabura",58,208,2,50,2],
   ["Zamora Chinchipe",28,159,2,37,0],
   ["Orellana",19,145,0,35,1],
-  ["Pastaza",24,98,0,26,3],
+  ["Pastaza",24,104,0,26,3],
   ["Morona Santiago",39,73,0,19,3],
   ["Cañar",39,53,0,11,2],
-  ["Napo",30,35,0,6,0],
+  ["Napo",30,36,0,4,0],
   ["Tungurahua",8,4,0,1,0],
   ["Sucumbíos",3,4,0,1,0]
 ];
 // Ríos {p: provincia, c: cantón, r: río}; null si no se pudieron leer completos
 const DESBORDADOS = [
+ {
+  "p": "Carchi",
+  "c": "Tulcán",
+  "r": "Río Gualpi"
+ },
  {
   "p": "Cotopaxi",
   "c": "La Mana",
@@ -74,63 +79,8 @@ const DESBORDADOS = [
 const SUBIENDO = [
  {
   "p": "Cotopaxi",
-  "c": "Pujilí",
+  "c": "Pujili",
   "r": "Río Puembo"
- },
- {
-  "p": "El Oro",
-  "c": "Machala",
-  "r": "Canal El Macho"
- },
- {
-  "p": "El Oro",
-  "c": "Machala",
-  "r": "Canal La Puentecita"
- },
- {
-  "p": "El Oro",
-  "c": "Pasaje",
-  "r": "Río Casacay"
- },
- {
-  "p": "El Oro",
-  "c": "Portovelo",
-  "r": "Río Amarillo"
- },
- {
-  "p": "El Oro",
-  "c": "Santa Rosa",
-  "r": "Río Santa Rosa"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Río Atacames"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Río Atacames"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Estero Tigre"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Río Atacames, Cabecera Cantonal"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Estero Same"
- },
- {
-  "p": "Esmeraldas",
-  "c": "Atacames",
-  "r": "Río Tonchigüe"
  },
  {
   "p": "Guayas",
@@ -206,11 +156,6 @@ const SUBIENDO = [
   "p": "Los Ríos",
   "c": "Vinces",
   "r": "Río Vinces"
- },
- {
-  "p": "Santa Elena",
-  "c": "Santa Elena",
-  "r": "Río Grande"
  }
 ];
 // fa = fallecidas, alb = personas en albergues
@@ -248,7 +193,8 @@ const CANTONES = {
    "fa": 10
   },
   "Naranjito": {
-   "fa": 1
+   "fa": 1,
+   "alb": 2
   },
   "Santa Lucia": {
    "fa": 1,
@@ -266,9 +212,6 @@ const CANTONES = {
   "Balzar": {
    "alb": 117
   },
-  "Milagro": {
-   "alb": 17
-  },
   "Salitre": {
    "alb": 11
   }
@@ -278,8 +221,7 @@ const CANTONES = {
    "fa": 3
   },
   "San Vicente": {
-   "fa": 29,
-   "alb": 236
+   "fa": 29
   },
   "Rocafuerte": {
    "fa": 1
@@ -288,23 +230,23 @@ const CANTONES = {
    "fa": 1
   },
   "Montecristi": {
-   "alb": 8
+   "alb": 6
   },
   "Portoviejo": {
    "alb": 108
   },
   "Sucre": {
-   "alb": 143
+   "alb": 249
   }
  },
  "Esmeraldas": {
   "Esmeraldas": {
    "fa": 14,
-   "alb": 521
+   "alb": 568
   },
   "Atacames": {
    "fa": 7,
-   "alb": 420
+   "alb": 660
   }
  },
  "El Oro": {
@@ -362,8 +304,11 @@ const CANTONES = {
   }
  },
  "Azuay": {
+  "Camilo Ponce Enrique": {
+   "fa": 2
+  },
   "Camilo Ponce Enríquez": {
-   "fa": 4
+   "fa": 2
   },
   "Cuenca": {
    "alb": 6
@@ -385,6 +330,11 @@ const CANTONES = {
   },
   "Guamote": {
    "fa": 2
+  }
+ },
+ "Carchi": {
+  "Tulcán": {
+   "fa": 1
   }
  },
  "Imbabura": {
