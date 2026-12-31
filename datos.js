@@ -1,22 +1,22 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-30T11:00:00-05:00";
-const INFORME = {"n":174,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_174_Lluvias_29082026_al_30122026_11h00.pdf","total":{"ev":3774,"fa":112,"per":392144,"viv":100693,"des":498}};
+const CORTE = "2026-12-30T15:58:00-05:00";
+const INFORME = {"n":175,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_175_Lluvias_29082026_al_30122026_15h58.pdf","total":{"ev":3782,"fa":112,"per":395728,"viv":101731,"des":498}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",392,120022,8,16364,40],
-  ["Guayas",886,82426,15,18906,4],
-  ["Manabí",436,73694,34,27565,146],
-  ["Esmeraldas",302,60383,21,20632,129],
-  ["El Oro",247,21037,4,8388,5],
+  ["Los Ríos",393,123536,8,17366,40],
+  ["Guayas",887,82426,15,18906,4],
+  ["Manabí",438,73750,34,27595,146],
+  ["Esmeraldas",303,60383,21,20632,129],
+  ["El Oro",248,21044,4,8392,5],
   ["Santa Elena",200,12271,6,3298,48],
   ["Galápagos",24,8527,2,3310,0],
-  ["Bolívar",213,5087,3,731,77],
+  ["Bolívar",214,5087,3,731,77],
   ["Loja",126,4767,0,508,15],
-  ["Santo Domingo",132,1026,5,312,9],
-  ["Azuay",117,588,4,147,3],
+  ["Santo Domingo",132,1032,5,314,9],
+  ["Azuay",118,588,4,147,3],
   ["Pichincha",249,556,1,188,3],
   ["Cotopaxi",91,431,1,34,6],
-  ["Chimborazo",81,325,3,61,2],
+  ["Chimborazo",81,326,3,61,2],
   ["Carchi",30,218,1,65,0],
   ["Imbabura",58,208,2,50,2],
   ["Zamora Chinchipe",28,159,2,37,0],
@@ -39,6 +39,11 @@ const DESBORDADOS = [
   "p": "Cotopaxi",
   "c": "La Mana",
   "r": "Río San Pablo"
+ },
+ {
+  "p": "El Oro",
+  "c": "Piñas",
+  "r": "Quebrada Saracay"
  },
  {
   "p": "Los Ríos",
@@ -89,7 +94,7 @@ const SUBIENDO = [
  },
  {
   "p": "Guayas",
-  "c": "Simón Bolívar",
+  "c": "Simon Bolivar",
   "r": "Río Los Amarillos"
  },
  {
@@ -242,7 +247,7 @@ const CANTONES = {
  "Esmeraldas": {
   "Esmeraldas": {
    "fa": 14,
-   "alb": 568
+   "alb": 730
   },
   "Atacames": {
    "fa": 7,
@@ -304,11 +309,8 @@ const CANTONES = {
   }
  },
  "Azuay": {
-  "Camilo Ponce Enrique": {
-   "fa": 2
-  },
   "Camilo Ponce Enríquez": {
-   "fa": 2
+   "fa": 4
   },
   "Cuenca": {
    "alb": 6
