@@ -1,29 +1,29 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-30T15:58:00-05:00";
-const INFORME = {"n":175,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_175_Lluvias_29082026_al_30122026_15h58.pdf","total":{"ev":3782,"fa":112,"per":395728,"viv":101731,"des":498}};
+const CORTE = "2026-12-31T12:09:00-05:00";
+const INFORME = {"n":176,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_176_Lluvias_29082026_al_31122026_12h09.pdf","total":{"ev":3817,"fa":113,"per":403308,"viv":103365,"des":567}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",393,123536,8,17366,40],
-  ["Guayas",887,82426,15,18906,4],
-  ["Manabí",438,73750,34,27595,146],
-  ["Esmeraldas",303,60383,21,20632,129],
-  ["El Oro",248,21044,4,8392,5],
-  ["Santa Elena",200,12271,6,3298,48],
-  ["Galápagos",24,8527,2,3310,0],
-  ["Bolívar",214,5087,3,731,77],
-  ["Loja",126,4767,0,508,15],
+  ["Los Ríos",398,129740,8,18121,53],
+  ["Guayas",891,82426,15,18906,4],
+  ["Manabí",440,73808,34,27599,146],
+  ["Esmeraldas",307,61583,21,21453,129],
+  ["El Oro",258,21129,4,8437,5],
+  ["Santa Elena",202,12275,6,3299,48],
+  ["Galápagos",24,8527,2,3310,56],
+  ["Bolívar",215,5087,3,731,77],
+  ["Loja",127,4767,0,508,15],
   ["Santo Domingo",132,1032,5,314,9],
   ["Azuay",118,588,4,147,3],
   ["Pichincha",249,556,1,188,3],
-  ["Cotopaxi",91,431,1,34,6],
-  ["Chimborazo",81,326,3,61,2],
-  ["Carchi",30,218,1,65,0],
+  ["Cotopaxi",91,460,1,42,6],
+  ["Chimborazo",84,326,3,61,2],
+  ["Carchi",30,218,2,65,0],
   ["Imbabura",58,208,2,50,2],
   ["Zamora Chinchipe",28,159,2,37,0],
   ["Orellana",19,145,0,35,1],
-  ["Pastaza",24,104,0,26,3],
+  ["Pastaza",26,104,0,26,3],
   ["Morona Santiago",39,73,0,19,3],
-  ["Cañar",39,53,0,11,2],
+  ["Cañar",40,53,0,11,2],
   ["Napo",30,36,0,4,0],
   ["Tungurahua",8,4,0,1,0],
   ["Sucumbíos",3,4,0,1,0]
@@ -31,9 +31,9 @@ const FILAS = [
 // Ríos {p: provincia, c: cantón, r: río}; null si no se pudieron leer completos
 const DESBORDADOS = [
  {
-  "p": "Carchi",
-  "c": "Tulcán",
-  "r": "Río Gualpi"
+  "p": "Chimborazo",
+  "c": "Cumanda",
+  "r": "Río Chimbo"
  },
  {
   "p": "Cotopaxi",
@@ -42,8 +42,28 @@ const DESBORDADOS = [
  },
  {
   "p": "El Oro",
-  "c": "Piñas",
-  "r": "Quebrada Saracay"
+  "c": "Arenillas",
+  "r": "Quebrada Las Palmas"
+ },
+ {
+  "p": "El Oro",
+  "c": "Machala",
+  "r": "Canal El Macho"
+ },
+ {
+  "p": "El Oro",
+  "c": "Santa Rosa",
+  "r": "Río Barranco Blanco"
+ },
+ {
+  "p": "El Oro",
+  "c": "Santa Rosa",
+  "r": "Río Carne Amarga"
+ },
+ {
+  "p": "El Oro",
+  "c": "Santa Rosa",
+  "r": "Río Carne Amarga"
  },
  {
   "p": "Los Ríos",
@@ -74,18 +94,33 @@ const DESBORDADOS = [
   "p": "Los Ríos",
   "c": "Urdaneta",
   "r": "Río Catarama"
- },
- {
-  "p": "Santa Elena",
-  "c": "Santa Elena",
-  "r": "Río Tambo"
  }
 ];
 const SUBIENDO = [
  {
+  "p": "Chimborazo",
+  "c": "Alausí",
+  "r": "Río San Pablo"
+ },
+ {
+  "p": "Cotopaxi",
+  "c": "Pangua",
+  "r": "Río Calope"
+ },
+ {
   "p": "Cotopaxi",
   "c": "Pujili",
   "r": "Río Puembo"
+ },
+ {
+  "p": "El Oro",
+  "c": "Chilla",
+  "r": "Río Dumary"
+ },
+ {
+  "p": "El Oro",
+  "c": "Huaquillas",
+  "r": "Canal Zarumilla"
  },
  {
   "p": "Guayas",
@@ -175,7 +210,7 @@ const CANTONES = {
   },
   "Babahoyo": {
    "fa": 2,
-   "alb": 158
+   "alb": 162
   },
   "Montalvo": {
    "alb": 36
@@ -187,7 +222,7 @@ const CANTONES = {
    "alb": 43
   },
   "Vinces": {
-   "alb": 48
+   "alb": 51
   }
  },
  "Guayas": {
@@ -247,7 +282,7 @@ const CANTONES = {
  "Esmeraldas": {
   "Esmeraldas": {
    "fa": 14,
-   "alb": 730
+   "alb": 726
   },
   "Atacames": {
    "fa": 7,
@@ -299,7 +334,7 @@ const CANTONES = {
    "alb": 12
   },
   "Echeandía": {
-   "alb": 40
+   "alb": 15
   }
  },
  "Santo Domingo": {
@@ -309,7 +344,7 @@ const CANTONES = {
   }
  },
  "Azuay": {
-  "Camilo Ponce Enríquez": {
+  "Camilo Ponce Enriquez": {
    "fa": 4
   },
   "Cuenca": {
@@ -317,7 +352,7 @@ const CANTONES = {
   }
  },
  "Pichincha": {
-  "Mejía": {
+  "Mejia": {
    "fa": 1
   }
  },
@@ -336,7 +371,7 @@ const CANTONES = {
  },
  "Carchi": {
   "Tulcán": {
-   "fa": 1
+   "fa": 2
   }
  },
  "Imbabura": {
