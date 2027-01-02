@@ -1,24 +1,24 @@
 // Lo escribe solo actualizador/actualizar.mjs a partir del informe de la SNGR. No cambiar a mano.
-const CORTE = "2026-12-31T15:07:00-05:00";
-const INFORME = {"n":177,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_177_Lluvias_29082026_al_31122026_15h07.pdf","total":{"ev":3820,"fa":114,"per":403325,"viv":103370,"des":569}};
+const CORTE = "2027-01-01T16:07:00-05:00";
+const INFORME = {"n":178,"url":"https://www.gestionderiesgos.gob.ec/wp-content/uploads/2027/01/SitRep_No_178_Lluvias_29082026_al_01012027_16h07.pdf","total":{"ev":3844,"fa":116,"per":404713,"viv":103737,"des":570}};
 // provincia, eventos, personas impactadas, fallecidas, viviendas afectadas, viviendas destruidas
 const FILAS = [
-  ["Los Ríos",398,129740,8,18121,53],
-  ["Guayas",891,82426,15,18906,4],
-  ["Manabí",440,73825,34,27602,148],
-  ["Esmeraldas",307,61583,22,21453,129],
-  ["El Oro",258,21129,4,8437,5],
-  ["Santa Elena",202,12275,6,3299,48],
-  ["Galápagos",24,8527,2,3310,56],
-  ["Bolívar",215,5087,3,731,77],
+  ["Los Ríos",400,129740,8,18121,53],
+  ["Guayas",900,82963,15,19032,4],
+  ["Manabí",442,74561,34,27805,148],
+  ["Esmeraldas",307,61583,24,21453,129],
+  ["El Oro",261,21220,4,8471,5],
+  ["Santa Elena",205,12275,6,3299,48],
+  ["Galápagos",25,8527,2,3310,56],
+  ["Bolívar",216,5108,3,732,78],
   ["Loja",127,4767,0,508,15],
-  ["Santo Domingo",132,1032,5,314,9],
-  ["Azuay",120,588,4,147,3],
+  ["Santo Domingo",133,1032,5,317,9],
+  ["Azuay",120,586,4,147,3],
   ["Pichincha",249,556,1,188,3],
   ["Cotopaxi",91,460,1,42,6],
-  ["Chimborazo",84,326,3,63,2],
+  ["Chimborazo",85,326,3,63,2],
   ["Carchi",31,218,2,65,0],
-  ["Imbabura",58,208,2,50,2],
+  ["Imbabura",59,213,2,50,2],
   ["Zamora Chinchipe",28,159,2,37,0],
   ["Orellana",19,145,0,35,1],
   ["Pastaza",26,104,0,26,3],
@@ -41,19 +41,19 @@ const DESBORDADOS = [
   "r": "Río San Pablo"
  },
  {
-  "p": "El Oro",
-  "c": "Machala",
-  "r": "Canal El Macho"
+  "p": "Guayas",
+  "c": "Isidro Ayora",
+  "r": "Río Bachillero"
  },
  {
-  "p": "El Oro",
-  "c": "Santa Rosa",
-  "r": "Río Barranco Blanco"
+  "p": "Guayas",
+  "c": "Isidro Ayora",
+  "r": "Río Ciénega Redonda"
  },
  {
-  "p": "El Oro",
-  "c": "Santa Rosa",
-  "r": "Río Carne Amarga"
+  "p": "Guayas",
+  "c": "Santa Lucía",
+  "r": "Río Daule"
  },
  {
   "p": "Los Ríos",
@@ -84,6 +84,16 @@ const DESBORDADOS = [
   "p": "Los Ríos",
   "c": "Urdaneta",
   "r": "Río Catarama"
+ },
+ {
+  "p": "Manabí",
+  "c": "Portoviejo",
+  "r": "Quebrada El Corozo"
+ },
+ {
+  "p": "Manabí",
+  "c": "Santa Ana",
+  "r": "Estero Taina"
  }
 ];
 const SUBIENDO = [
@@ -109,13 +119,13 @@ const SUBIENDO = [
  },
  {
   "p": "El Oro",
-  "c": "Huaquillas",
-  "r": "Canal Zarumilla"
+  "c": "Chilla",
+  "r": "Río Dumary"
  },
  {
-  "p": "Guayas",
-  "c": "Santa Lucía",
-  "r": "Río Daule"
+  "p": "El Oro",
+  "c": "Huaquillas",
+  "r": "Canal Zarumilla"
  },
  {
   "p": "Guayas",
@@ -186,6 +196,11 @@ const SUBIENDO = [
   "p": "Los Ríos",
   "c": "Vinces",
   "r": "Río Vinces"
+ },
+ {
+  "p": "Manabí",
+  "c": "Olmedo",
+  "r": "Río Puca"
  }
 ];
 // fa = fallecidas, alb = personas en albergues
@@ -233,7 +248,7 @@ const CANTONES = {
   "Nobol": {
    "fa": 1
   },
-  "Duran": {
+  "Durán": {
    "fa": 1
   },
   "Balao": {
@@ -272,16 +287,17 @@ const CANTONES = {
  "Esmeraldas": {
   "Esmeraldas": {
    "fa": 14,
-   "alb": 822
+   "alb": 803
   },
   "Atacames": {
-   "fa": 8,
+   "fa": 10,
    "alb": 660
   }
  },
  "El Oro": {
   "Santa Rosa": {
-   "fa": 1
+   "fa": 1,
+   "alb": 35
   },
   "Piñas": {
    "fa": 1
@@ -308,7 +324,7 @@ const CANTONES = {
  "Galápagos": {
   "Santa Cruz": {
    "fa": 2,
-   "alb": 110
+   "alb": 105
   }
  },
  "Bolívar": {
@@ -334,7 +350,7 @@ const CANTONES = {
   }
  },
  "Azuay": {
-  "Camilo Ponce Enriquez": {
+  "Camilo Ponce Enríquez": {
    "fa": 4
   },
   "Cuenca": {
@@ -342,7 +358,7 @@ const CANTONES = {
   }
  },
  "Pichincha": {
-  "Mejia": {
+  "Mejía": {
    "fa": 1
   }
  },
